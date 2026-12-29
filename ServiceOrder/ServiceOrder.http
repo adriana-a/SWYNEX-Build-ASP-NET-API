@@ -1,0 +1,81 @@
+
+@host = https://localhost:62624
+
+# Synthetic test data based on the supplied practice dataset.
+# Restart the application before running the complete test sequence.
+# Run the requests in the order provided below.
+
+### T04 - Retrieve all orders
+# Expected: 200 OK - 24 orders
+
+GET {{host}}/api/orders
+
+### T05 - Retrieve an existing order
+# Expected: 200 OK
+
+GET {{host}}/api/orders/ORDER-0001
+
+### T06 - Retrieve a nonexistent order
+# Expected: 404 Not Found
+
+GET {{host}}/api/orders/ORDER-0100
+
+### T01 - Create a valid order
+# Expected: 201 Created
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "order_id": "ORDER-0025",
+  "customer_id": "CUSTOMER-001",
+  "total": 150.50,
+  "status": "pending",
+  "created_date": "2026-01-25"
+}
+
+### T07 - Retrieve a newly created order
+# Expected: 200 OK
+
+GET {{host}}/api/orders/ORDER-0025
+
+### T08 - Create an order with a duplicate ID
+# Expected: 409 Conflict
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "order_id": "ORDER-0025",
+  "customer_id": "CUSTOMER-001",
+  "total": 150.50,
+  "status": "pending",
+  "created_date": "2026-01-25"
+}
+
+### T02 - Missing customer ID
+# Expected: 400 Bad Request
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "order_id": "ORDER-0026",
+  "total": 150.50,
+  "status": "pending",
+  "created_date": "2026-01-26"
+}
+
+### T03 - Negative order total
+# Expected: 400 Bad Request
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "order_id": "ORDER-0027",
+  "customer_id": "CUSTOMER-001",
+  "total": -150.50,
+  "status": "pending",
+  "created_date": "2026-01-27"
+}

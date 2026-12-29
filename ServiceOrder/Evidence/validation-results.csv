@@ -1,0 +1,9 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Create a valid order,201 Created,201 Created,PASS,04-create-valid-order.png
+T02,Missing customer ID,400 Bad Request,400 Bad Request,PASS,07-missing-required-field.png
+T03,Negative order total,400 Bad Request,400 Bad Request,PASS,08-negative-total.png
+T04,Retrieve all orders,200 OK,200 OK,PASS,01-get-all-orders.png
+T05,Retrieve an existing order,200 OK,200 OK,PASS,02-get-existing-order.png
+T06,Retrieve a nonexistent order,404 Not Found,404 Not Found,PASS,03-get-nonexistent-order.png
+T07,Retrieve a newly created order,200 OK,200 OK,PASS,05-get-created-order.png
+T08,Create an order with a duplicate ID,409 Conflict,409 Conflict,PASS,06-duplicate-order.png

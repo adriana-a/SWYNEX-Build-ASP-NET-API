@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "ServiceOrder": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "api/orders",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:62624;http://localhost:62625"
+    }
+  }
+}

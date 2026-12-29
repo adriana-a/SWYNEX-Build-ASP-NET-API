@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../ServiceOrder.Tests/ServiceOrder.Tests.csproj" Id="dc97eb1a-5c4f-41e9-aba3-8f559d26ea7d" />
+  <Project Path="ServiceOrder.csproj" />
+</Solution>
